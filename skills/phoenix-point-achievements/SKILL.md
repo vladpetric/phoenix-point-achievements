@@ -226,6 +226,12 @@ last big mission, the newest geoscape save (usually `autosave`) and the
 newest tactical save. Check with `ppach steam` that its achievement landed,
 and keep the saves of campaigns that still have an ending to win.
 
+When the user asks for "a few intermediary saves plus the last final-mission
+save", pick the intermediary saves at the campaign's turning points rather
+than spreading them evenly: the fork before the deciding choice, a save
+after the last big story event (such as Moonshot), the save right after the
+ending event, and the newest geoscape save. Add the newest tactical save.
+
 A "full cleanup" covers every campaign at once. Finished campaigns go back
 to the keepers of their last round (read them from the notes of that round);
 campaigns with an ending still to win keep all their saves. The current
@@ -278,6 +284,11 @@ syncs this game only when the game starts and exits:
    count plus a couple of non-save files. Steam itself can keep running;
    only the game has to quit. Have the user start the game
    once more to confirm deleted saves did not come back.
+
+   To check that a deleted save is gone from the cloud, match its whole
+   file name against the lines of `ppach cloud --list`, for example
+   `grep -qx "  $name.zsav"`. A substring match gives false positives:
+   `start.zsav` matches `legend_start.zsav`.
 
    If the user is already playing again when you check, judge success by
    the deleted saves alone: none of them in the cloud and none back on
