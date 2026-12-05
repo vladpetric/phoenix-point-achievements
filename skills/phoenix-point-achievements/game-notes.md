@@ -80,9 +80,11 @@ Reinforcement are also Technician abilities in the list.
 Required: `PXVictory`, `NJVictory`, `ANVictory`, `SYPolyVictory`,
 `SYTerraVictory` (CustomMissionTypeDefs). One faction ending per campaign: a
 faction ending needs that faction's story chain and a relation of 75+ with
-it. The final mission is at the Pandoran Palace, which your own main
-research has to reveal first, so that research chain sets the campaign's
-length whichever faction you back.
+it. The final mission is at the Pandoran Palace. For most endings your own
+main research has to reveal it first, so that research chain sets the
+campaign's length. Synedrion is the exception: its ending event opens the
+final mission by itself (see below), so Project Liberation sets the pace
+instead of Virophage Injector.
 
 ### Synedrion: Polyphonic or Terraformation
 
@@ -140,6 +142,23 @@ The two Synedrion endings depend on the story variables `Polyphonic` and
   (`E_PROG_SY5_MISS_SiteVisited`, so it starts when an aircraft lands on the
   site). A geoscape save right after PROG_SY5 and before the mission is a
   good "before Moonshot" save in each run.
+- The ending event's only choice, "The Phoenix Project is ready.", opens the
+  Synedrion final mission directly: PROG_SY6_MISS1 (Polyphonic) or
+  PROG_SY6_MISS2 (Terraformation). In both Synedrion wins PROG_PX "Knowledge
+  is Power" never fired, so the Synedrion ending does **not** wait for
+  Virophage Injector. It still needs the Telepathic Nodule (through Project
+  Domovoy) and Yuggothian Entity (through Moon Mission Preparation). From
+  Moonshot to the ending event took 4–7 in-game days in both runs
+  (Polyphonic: SY5 03-07, defense 03-10, SY6_P 03-14; Terraformation: SY5
+  04-29, defense 05-01, SY6_T 05-04). Moonshot fired four in-game days after a save
+  with Moon Mission Preparation still in research (the launch zone has to
+  build after the research).
+
+Both endings were won with the plan below: the Polyphonic run went
+2–2 (PROG_SY1 choice 0 + Pirate King Terraformers share, before the tie rule
+was known) and got Liberty or Death; the Terraformation run went 0–4
+(PROG_SY1 choice 1 + Pirate King Terraformers share) and got The Master's
+Tools. No SY18/23/25/29 side event fired in either run, so plan without them.
 
 How the comparison was settled: an earlier version of these notes had the
 tie backwards, and a 2–2 run got "Liberty or Death". `[PROG_SY6_P] Condition
@@ -214,7 +233,9 @@ SY>PX by 5 in one run (49 to 54).
 The final mission opens with **PROG_PX "Knowledge is Power"**, which fires when
 `PX_VirophageInjectorBomb_ResearchDef` (Virophage Injector) completes. That
 event offers the faction final missions (PROG_PX_MISS, PROG_NJ5_MISS,
-PROG_AN8_MISS, PROG_SY6_MISS1/2). The story missions that unlock the research,
+PROG_AN8_MISS, PROG_SY6_MISS1/2). A Synedrion run doesn't need it: PROG_SY6_P/T
+opens PROG_SY6_MISS1/2 first (see the Synedrion section), so there only the
+Telepathic Nodule branch below is required. The story missions that unlock the research,
 in order:
 
 1. `PX_PhoenixProject` research → PROG_PX10 "Whatever Happened to Dr. Symes?"

@@ -134,6 +134,21 @@ fork save can still reach. Name the last geoscape save from before the
 event (the only one that can still change the ending) and offer to back it
 up together with the save where the ending locked.
 
+**Confirm a finished run.** When the user says they finished the game,
+run `ppach steam` and `ppach progress` first. If the ending is still
+missing, look at the newest saves: the user may still be playing, or the
+saves may not have reached this machine yet (cloud gaming, or the game is
+still running and hasn't written `Options.jopt`). Final-mission saves are
+tactical, so read the story state from the last geoscape save (usually
+`autosave`): the ending event (`PROG_SY6_P/T`, `PROG_AN8`, …) and its
+`_MISS` start should be there. Say plainly whether the run is finished
+rather than guessing from the user's words, then report what is left and
+which step comes next.
+
+When the user asks whether a research or mission "advances" an ending, look
+up where it sits in the chain (`ppach def`) and answer with that step and
+the steps still ahead. Say whether it touches the ending variables.
+
 **Explain an event or requirement.** `ppach def <EVENT>_GeoscapeEventDef`
 shows each choice's text and the variables it touches. Check
 [game-notes.md](game-notes.md) first; it covers the Project Vulture chain,
